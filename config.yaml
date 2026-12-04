@@ -30,9 +30,11 @@ caption:
 
 ig:
   # Base URL publique où les vidéos sont exposées (requis par l'API Instagram).
-  # Ex: https://mon-cdn.example.com/videos  -> le fichier videos/a.mp4
-  # devient https://mon-cdn.example.com/videos/a.mp4
-  public_base_url: ""
+  # Le workflow GitHub Actions sauvegarde les vidéos dans le dépôt, donc l'URL
+  # raw ci-dessous les rend accessibles à Meta sans serveur supplémentaire.
+  # Si Meta refuse ces URL (encodage), crée un GitHub Pages pour ce dépôt et
+  # remplace par https://<user>.github.io/<repo>/videos
+  public_base_url: "https://raw.githubusercontent.com/ridhamine9-alt/Sociale-agent-/main/videos"
   privacy: "EVERYONE"
 
 tiktok:
