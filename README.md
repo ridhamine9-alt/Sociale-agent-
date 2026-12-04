@@ -41,6 +41,10 @@ python main.py approve 1  # valider le post n°1 (mode manuel)
 python main.py stats      # récupérer les métriques et les logger en CSV
 ```
 
+Sur GitHub : onglet **Actions** → *Agent de publication* → **Run workflow** →
+cocher « Générer une vidéo de test maintenant » → **Run workflow**. La vidéo
+générée apparaît ensuite dans le dossier `videos/` du dépôt (2 à 3 minutes).
+
 ## Génération automatique de vidéos
 
 Avec `generator.enabled: true` (config.yaml), si `videos/` est vide au moment

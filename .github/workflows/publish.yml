@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      test_generation:
+        description: "Générer une vidéo de test maintenant (ignorer les créneaux)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -33,7 +38,12 @@ jobs:
           EOF
 
       - name: Exécution du créneau
-        run: python main.py tick
+        run: |
+          if [ "${{ inputs.test_generation }}" = "true" ]; then
+            python main.py generate
+          else
+            python main.py tick
+          fi
 
       - name: Sauvegarde de l'état
         run: |
