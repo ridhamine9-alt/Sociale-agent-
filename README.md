@@ -1,0 +1,58 @@
+# Agent de publication TikTok / Instagram / Snapchat
+
+Agent Python qui planifie, prépare et publie des vidéos verticales sur plusieurs
+plateformes via les **API officielles**, avec file de validation avant post.
+
+## ⚠️ Contraintes plateformes (à lire avant tout)
+
+| Plateforme | Publication automatique | Prérequis |
+|---|---|---|
+| **Instagram** (Reels) | ✅ API Meta Graph | Compte Business/Creator lié à une Page Facebook + app Meta validée avec la permission `instagram_content_publish` |
+| **TikTok** | ✅ API Content Posting | App TikTok enregistrée sur developers.tiktok.com ; le *direct post* pour d'autres utilisateurs exige un audit d'app |
+| **Snapchat** | ❌ Pas d'API organique publique | Seul l'API *Snap Marketing* (publicité payante) existe. L'agent génère un rappel de post manuel pour Snap |
+
+**Contenu** : ne republie jamais les vidéos d'autres créateurs sans licence
+(droits d'auteur + suppression de compte). Utilise tes propres vidéos ou du
+contenu généré/licencié.
+
+**Monétisation** : TikTok Creator Rewards, bonus Reels Instagram et Snap Star
+exigent des seuils d'abonnés/vues — l'automatisation ne remplace pas ces critères.
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env   # remplir les tokens
+```
+
+## Structure des vidéos
+
+Dépose tes vidéos verticales (9:16, MP4) dans `videos/`. L'agent prend la
+suivante non publiée et génère la légende depuis `config.yaml`.
+
+## Utilisation
+
+```bash
+python main.py run        # boucle planifiée : publie aux créneaux configurés
+python main.py queue      # voir les posts en attente de validation
+python main.py approve 1  # valider le post n°1 (mode manuel)
+python main.py stats      # récupérer les métriques et les logger en CSV
+```
+
+Mode de publication dans `config.yaml` :
+- `manual` (défaut) : les posts attendent `python main.py approve <id>`
+- `auto` : publication directe aux créneaux
+
+## Configuration Meta / TikTok
+
+1. **Instagram** : https://developers.facebook.com → créer une app → ajouter
+   *Instagram Graph API* → demander `instagram_content_publish` → lier le compte
+   Business à une Page Facebook. Renseigner `IG_ACCESS_TOKEN` (token long-lived)
+   et `IG_USER_ID` dans `.env`.
+2. **TikTok** : https://developers.tiktok.com → app avec scope
+   `video.publish` → `TIKTOK_ACCESS_TOKEN`.
+
+> L'API Instagram exige une URL vidéo publiquement accessible. Pour un serveur
+> local, héberge le fichier (S3 pré-signé, Cloud Storage) et renseigne
+> `ig.public_base_url` dans `config.yaml`, ou laisse l'agent ignorer IG pour
+> ce post.

@@ -1,0 +1,29 @@
+# Mode de publication : "manual" (valider chaque post) ou "auto"
+mode: manual
+
+videos_dir: videos
+state_file: state.json
+queue_file: queue.json
+analytics_file: analytics.csv
+
+timezone: Europe/Paris
+
+# Créneaux de publication par jour
+slots: ["10:30", "18:00", "21:00"]
+
+caption:
+  templates:
+    - "{title} 🔥 {hashtags}"
+    - "{title} 👀 {hashtags}"
+    - "{title} — tu pensais quoi ? {hashtags}"
+  hashtags: "#pourtoi #fyp #astuce"
+
+ig:
+  # Base URL publique où les vidéos sont exposées (requis par l'API Instagram).
+  # Ex: https://mon-cdn.example.com/videos  -> le fichier videos/a.mp4
+  # devient https://mon-cdn.example.com/videos/a.mp4
+  public_base_url: ""
+  privacy: "EVERYONE"
+
+tiktok:
+  privacy_level: "SELF_ONLY"  # SELF_ONLY pendant les tests, puis PUBLIC_TO_EVERYONE après audit d'app
