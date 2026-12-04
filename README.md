@@ -33,6 +33,7 @@ suivante non publiée et génère la légende depuis `config.yaml`.
 ## Utilisation
 
 ```bash
+python main.py check      # vérifier les identifiants (LLM, TikTok, Instagram) sans les afficher
 python main.py generate   # générer une vidéo immédiatement (script + voix + montage)
 python main.py run        # boucle planifiée : publie aux créneaux configurés
 python main.py queue      # voir les posts en attente de validation

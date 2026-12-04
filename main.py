@@ -95,6 +95,14 @@ def cmd_generate(config):
         print(f"Générée: {path}")
 
 
+def cmd_check(config):
+    from agent.checks import run_all
+
+    ok = run_all(config)
+    if not ok:
+        print("\nCorrige les éléments ⚠️ ci-dessus — seuls les ✅ seront utilisés.")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Agent de publication multi-plateformes")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -104,6 +112,7 @@ def main():
     approve.add_argument("post_id", type=int)
     sub.add_parser("stats")
     sub.add_parser("generate")
+    sub.add_parser("check")
     args = parser.parse_args()
 
     config = load_config()
@@ -113,6 +122,7 @@ def main():
         "approve": lambda: cmd_approve(config, args.post_id),
         "stats": lambda: cmd_stats(config),
         "generate": lambda: cmd_generate(config),
+        "check": lambda: cmd_check(config),
     }
     commands[args.command]()
 
