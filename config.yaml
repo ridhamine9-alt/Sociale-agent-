@@ -16,6 +16,10 @@ generator:
   enabled: true
   language: fr
   topics_file: topics.txt   # un sujet par ligne ; topics intégrés si absent
+  llm:
+    enabled: true          # nécessite LLM_API_KEY dans .env ; sinon fallback templates
+    base_url: https://api.mistral.ai/v1   # ou https://api.openai.com/v1
+    model: mistral-small-latest           # ou gpt-4o-mini côté OpenAI
 
 caption:
   templates:

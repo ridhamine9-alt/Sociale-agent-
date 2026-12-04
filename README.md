@@ -54,6 +54,14 @@ d'un créneau, l'agent produit une vidéo complète :
 Astuce : dépose tes propres fonds (vidéos de paysage, motion design libre de
 droits) dans `assets/backgrounds/` pour un rendu plus riche.
 
+### Scripts par LLM (optionnel)
+
+Renseigne `LLM_API_KEY` dans `.env` : les scripts seront écrits par un LLM
+(sujets de `topics.txt` → scénario original) au lieu des templates. Par défaut
+l'agent appelle Mistral (`config.yaml > generator.llm.base_url/model`) — pour
+OpenAI, mets `https://api.openai.com/v1` et `gpt-4o-mini`. Sans clé ou en cas
+d'erreur, retour automatique aux templates.
+
 Mode de publication dans `config.yaml` :
 - `manual` (défaut) : les posts attendent `python main.py approve <id>`
 - `auto` : publication directe aux créneaux

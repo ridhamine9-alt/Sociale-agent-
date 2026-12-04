@@ -60,6 +60,13 @@ def _topics(config):
 
 
 def build_script(config):
+    from .llm_script import build_script_llm
+
+    script = build_script_llm(config)
+    if script:
+        print(f"[llm] script généré par LLM: {script['title']}")
+        return script
+
     topic = random.choice(_topics(config))
     state_file = config["state_file"]
     used = []
