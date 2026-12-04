@@ -85,6 +85,16 @@ def cmd_stats(config):
         print("Aucun post publié Instagram à analyser.")
 
 
+def cmd_generate(config):
+    from agent.generator import generate_next_video
+
+    path = generate_next_video(config)
+    if not path:
+        print("Une vidéo non publiée est déjà disponible dans videos/.")
+    else:
+        print(f"Générée: {path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Agent de publication multi-plateformes")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -93,6 +103,7 @@ def main():
     approve = sub.add_parser("approve")
     approve.add_argument("post_id", type=int)
     sub.add_parser("stats")
+    sub.add_parser("generate")
     args = parser.parse_args()
 
     config = load_config()
@@ -101,6 +112,7 @@ def main():
         "queue": lambda: cmd_queue(config),
         "approve": lambda: cmd_approve(config, args.post_id),
         "stats": lambda: cmd_stats(config),
+        "generate": lambda: cmd_generate(config),
     }
     commands[args.command]()
 

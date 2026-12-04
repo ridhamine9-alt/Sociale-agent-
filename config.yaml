@@ -11,6 +11,12 @@ timezone: Europe/Paris
 # Créneaux de publication par jour
 slots: ["10:30", "18:00", "21:00"]
 
+# Génération automatique de vidéos (script -> voix off TTS -> montage FFmpeg)
+generator:
+  enabled: true
+  language: fr
+  topics_file: topics.txt   # un sujet par ligne ; topics intégrés si absent
+
 caption:
   templates:
     - "{title} 🔥 {hashtags}"

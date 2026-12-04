@@ -29,8 +29,15 @@ class Scheduler:
 
     def _create_and_publish(self, slot, now):
         video = self.storage.next_video()
+        if not video and self.config.get("generator", {}).get("enabled"):
+            from .generator import generate_next_video
+
+            try:
+                video = generate_next_video(self.config)
+            except Exception as e:
+                print(f"[scheduler] génération impossible: {e}")
         if not video:
-            print("[scheduler] aucune vidéo non publiée dans videos/")
+            print("[scheduler] aucune vidéo disponible (videos/ vide et génération désactivée)")
             return
 
         queue = self.storage.queue()

@@ -33,11 +33,26 @@ suivante non publiée et génère la légende depuis `config.yaml`.
 ## Utilisation
 
 ```bash
+python main.py generate   # générer une vidéo immédiatement (script + voix + montage)
 python main.py run        # boucle planifiée : publie aux créneaux configurés
 python main.py queue      # voir les posts en attente de validation
 python main.py approve 1  # valider le post n°1 (mode manuel)
 python main.py stats      # récupérer les métriques et les logger en CSV
 ```
+
+## Génération automatique de vidéos
+
+Avec `generator.enabled: true` (config.yaml), si `videos/` est vide au moment
+d'un créneau, l'agent produit une vidéo complète :
+
+1. **Sujet** : tiré de `topics.txt` (un par ligne) ou de la banque intégrée
+2. **Script** : accroche + sujet + appel à l'action (templates dans `agent/generator.py`)
+3. **Voix off** : TTS gratuit (gTTS, nécessite Internet) ; sinon vidéo silencieuse
+4. **Montage** : FFmpeg — fond dégradé animé (ou tes fonds dans `assets/backgrounds/*.mp4`),
+   sous-titres synchronisés 1080x1920
+
+Astuce : dépose tes propres fonds (vidéos de paysage, motion design libre de
+droits) dans `assets/backgrounds/` pour un rendu plus riche.
 
 Mode de publication dans `config.yaml` :
 - `manual` (défaut) : les posts attendent `python main.py approve <id>`
