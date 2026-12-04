@@ -1,0 +1,44 @@
+name: Agent de publication
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      AGENT_MODE: auto
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installation des dépendances
+        run: pip install -r requirements.txt
+
+      - name: Configuration des identifiants (depuis les secrets)
+        run: |
+          cat > .env <<'EOF'
+          TIKTOK_ACCESS_TOKEN=${{ secrets.TIKTOK_ACCESS_TOKEN }}
+          IG_ACCESS_TOKEN=${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID=${{ secrets.IG_USER_ID }}
+          LLM_API_KEY=${{ secrets.LLM_API_KEY }}
+          EOF
+
+      - name: Exécution du créneau
+        run: python main.py tick
+
+      - name: Sauvegarde de l'état
+        run: |
+          git config user.name "social-agent-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f state.json queue.json analytics.csv videos/*.mp4 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "état de l'agent [skip ci]"
+          git push

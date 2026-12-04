@@ -103,6 +103,11 @@ def cmd_check(config):
         print("\nCorrige les éléments ⚠️ ci-dessus — seuls les ✅ seront utilisés.")
 
 
+def cmd_tick(config):
+    fired = Scheduler(config).tick()
+    print(f"Créneaux déclenchés: {fired or 'aucun'}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Agent de publication multi-plateformes")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -113,6 +118,7 @@ def main():
     sub.add_parser("stats")
     sub.add_parser("generate")
     sub.add_parser("check")
+    sub.add_parser("tick")
     args = parser.parse_args()
 
     config = load_config()
@@ -123,6 +129,7 @@ def main():
         "stats": lambda: cmd_stats(config),
         "generate": lambda: cmd_generate(config),
         "check": lambda: cmd_check(config),
+        "tick": lambda: cmd_tick(config),
     }
     commands[args.command]()
 

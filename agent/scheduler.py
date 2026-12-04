@@ -1,7 +1,10 @@
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 from .publishers import PublishError, get_publishers
 from .storage import Storage, new_post
+
+FIRE_WINDOW_MINUTES = 30
 
 
 class Scheduler:
@@ -9,14 +12,18 @@ class Scheduler:
         self.config = config
         self.storage = Storage(config)
 
+    def _now(self):
+        tz = ZoneInfo(self.config.get("timezone", "UTC"))
+        return datetime.now(tz)
+
     def tick(self, now=None):
-        now = now or datetime.now()
+        now = now or self._now()
         fired = []
         for slot in self.config["slots"]:
             hour, minute = (int(x) for x in slot.split(":"))
-            if (now.hour, now.minute) == (hour, minute):
-                if self._already_fired(slot, now.date()):
-                    continue
+            slot_dt = now.replace(hour=hour, minute=minute, second=0, microsecond=0)
+            delta = (now - slot_dt).total_seconds() / 60
+            if 0 <= delta < FIRE_WINDOW_MINUTES and not self._already_fired(slot, now.date()):
                 fired.append(slot)
                 self._create_and_publish(slot, now)
         return fired
@@ -26,6 +33,11 @@ class Scheduler:
             p.get("slot") == slot and p.get("date") == date.isoformat()
             for p in self.storage.queue()
         )
+
+    def _mode(self):
+        import os
+
+        return os.environ.get("AGENT_MODE") or self.config["mode"]
 
     def _create_and_publish(self, slot, now):
         video = self.storage.next_video()
@@ -50,7 +62,7 @@ class Scheduler:
         post["slot"] = slot
         post["date"] = now.date().isoformat()
 
-        if self.config["mode"] == "auto":
+        if self._mode() == "auto":
             self.publish_post(post)
             self.storage.mark_published(video.split("/")[-1])
         else:
