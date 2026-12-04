@@ -108,6 +108,12 @@ def cmd_tick(config):
     print(f"Créneaux déclenchés: {fired or 'aucun'}")
 
 
+def cmd_setup_ig(config):
+    from agent.igsetup import run_setup
+
+    run_setup()
+
+
 def main():
     parser = argparse.ArgumentParser(description="Agent de publication multi-plateformes")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -119,6 +125,7 @@ def main():
     sub.add_parser("generate")
     sub.add_parser("check")
     sub.add_parser("tick")
+    sub.add_parser("setup-ig")
     args = parser.parse_args()
 
     config = load_config()
@@ -130,6 +137,7 @@ def main():
         "generate": lambda: cmd_generate(config),
         "check": lambda: cmd_check(config),
         "tick": lambda: cmd_tick(config),
+        "setup-ig": lambda: cmd_setup_ig(config),
     }
     commands[args.command]()
 

@@ -69,12 +69,35 @@ Mode de publication dans `config.yaml` :
 
 ## Configuration Meta / TikTok
 
-1. **Instagram** : https://developers.facebook.com → créer une app → ajouter
-   *Instagram Graph API* → demander `instagram_content_publish` → lier le compte
-   Business à une Page Facebook. Renseigner `IG_ACCESS_TOKEN` (token long-lived)
-   et `IG_USER_ID` dans `.env`.
-2. **TikTok** : https://developers.tiktok.com → app avec scope
-   `video.publish` → `TIKTOK_ACCESS_TOKEN`.
+### Instagram pas à pas (commande intégrée)
+
+1. **Compte Instagram Business** : app Instagram → Paramètres → Type de compte →
+   passer en *Business* ou *Creator*, puis le relier à ta Page Facebook
+   (app Facebook → Paramètres → Comptes liés).
+2. **App Meta** : https://developers.facebook.com → *Mes applications* →
+   *Créer une application* (type *Entreprise*) → ajouter le produit
+   *Instagram Graph API*.
+3. **Token courte durée** : https://developers.facebook.com/tools/explorer →
+   sélectionner ton app → cocher les permissions `instagram_basic`,
+   `instagram_content_publish`, `pages_show_list`, `pages_read_engagement`
+   → *Générer un token d'accès* (copie-le).
+4. **Finaliser** (sur ton ordinateur, les champs sont demandés au clavier) :
+
+```bash
+python main.py setup-ig
+```
+
+La commande échange le token courte durée contre un **token longue durée**
+(~60 jours), trouve l'ID de ton compte Instagram et affiche les deux valeurs à
+recopier dans les secrets GitHub (`IG_ACCESS_TOKEN`, `IG_USER_ID`).
+
+5. **Secrets** : https://github.com/ridhamine9-alt/Sociale-agent-/settings/secrets/actions
+   → ajouter `IG_ACCESS_TOKEN` et `IG_USER_ID`.
+
+Les vidéos générées par l'agent sont sauvegardées dans le dépôt par le workflow,
+qui les expose via `ig.public_base_url` (config.yaml) — aucun serveur à gérer.
+
+### TikTok
 
 > L'API Instagram exige une URL vidéo publiquement accessible. Pour un serveur
 > local, héberge le fichier (S3 pré-signé, Cloud Storage) et renseigne
